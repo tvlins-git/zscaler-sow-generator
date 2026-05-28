@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zscaler Statement of Work Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div
+          id="ps-hours-banner"
+          class="ps-hours-banner"
+          aria-live="polite"
+          aria-atomic="true"
+          hidden
+        >
+          <span class="ps-hours-label">Zscaler PS estimate</span>
+          <span id="ps-hours-total" class="ps-hours-value">—</span>
+          <span class="ps-hours-unit">hours</span>
+        </div>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ZS</span>
+          <div>
+            <p class="eyebrow">Professional Services</p>
+            <h1>Zscaler Statement of Work Generator</h1>
+          </div>
+        </div>
+        <p class="header-lead">
+          Configure user scale, products, and phase responsibility (Zscaler PS, Partner,
+          Consulted, or out of scope) to produce a draft Statement of Work.
+        </p>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="panel panel-form" aria-labelledby="config-heading">
+        <h2 id="config-heading">Project configuration</h2>
+        <form id="sow-form" novalidate>
+          <div class="field">
+            <label for="user-range">Number of users</label>
+            <select id="user-range" name="userRange" required>
+              <option value="" disabled selected>Select user range…</option>
+              <option value="0-1000">0 – 1,000 users</option>
+              <option value="1000-5000">1,000 – 5,000 users</option>
+              <option value="5000-15000">5,000 – 15,000 users</option>
+              <option value="15000-25000">15,000 – 25,000 users</option>
+              <option value="above-25000">Above 25,000 users</option>
+            </select>
+          </div>
+
+          <fieldset class="field">
+            <legend>Products in scope</legend>
+            <p class="hint">Select one or more products. Set responsibility for each implementation phase below.</p>
+            <div class="product-grid" id="product-grid">
+              <label class="checkbox-card">
+                <input type="checkbox" name="products" value="ZIA" data-product="ZIA" />
+                <span class="checkbox-card-body">
+                  <strong>ZIA</strong>
+                  <span>Zscaler Internet Access</span>
+                </span>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" name="products" value="ZPA" data-product="ZPA" />
+                <span class="checkbox-card-body">
+                  <strong>ZPA</strong>
+                  <span>Zscaler Private Access</span>
+                </span>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" name="products" value="ZDX" data-product="ZDX" />
+                <span class="checkbox-card-body">
+                  <strong>ZDX</strong>
+                  <span>Digital Experience</span>
+                </span>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" name="products" value="Inline Web DLP" data-product="Inline Web DLP" />
+                <span class="checkbox-card-body">
+                  <strong>Inline Web DLP</strong>
+                  <span>Cloud DLP for web traffic</span>
+                </span>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" name="products" value="Endpoint DLP" data-product="Endpoint DLP" />
+                <span class="checkbox-card-body">
+                  <strong>Endpoint DLP</strong>
+                  <span>Agent-based data protection</span>
+                </span>
+              </label>
+              <label class="checkbox-card">
+                <input type="checkbox" name="products" value="Classification" data-product="Classification" />
+                <span class="checkbox-card-body">
+                  <strong>Classification</strong>
+                  <span>Data classification &amp; labeling</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field responsibility-section" id="responsibility-section" hidden>
+            <h3 class="subsection-title">Phase responsibility</h3>
+            <p class="hint">
+              Every implementation uses <strong>Plan &amp; Design</strong>, <strong>Implement</strong>,
+              <strong>Optimize</strong>, and <strong>Operate</strong>. Responsible parties deliver the
+              work; Consulted is advisory only (lower effort); blank excludes the phase from estimates.
+            </p>
+            <div id="responsibility-matrices" class="responsibility-matrices"></div>
+          </div>
+
+          <div class="field">
+            <label for="customer-name">Customer name (optional)</label>
+            <input
+              type="text"
+              id="customer-name"
+              name="customerName"
+              placeholder="Acme Corporation"
+              autocomplete="organization"
+            />
+          </div>
+
+          <div class="field">
+            <label for="project-name">Project name (optional)</label>
+            <input
+              type="text"
+              id="project-name"
+              name="projectName"
+              placeholder="Zscaler Zero Trust Rollout"
+            />
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Generate Statement of Work</button>
+            <button type="reset" class="btn btn-ghost">Reset</button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel panel-output" aria-labelledby="output-heading">
+        <div class="output-toolbar">
+          <h2 id="output-heading">Statement of Work</h2>
+          <div class="toolbar-actions" hidden id="toolbar-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="copy-sow">Copy</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="print-sow">Print</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="download-sow">Download .txt</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="download-doc">Download Word</button>
+          </div>
+        </div>
+        <article id="sow-output" class="sow-output sow-placeholder">
+          <p>
+            Choose a user range and at least one product, configure phase responsibility, then select
+            <strong>Generate Statement of Work</strong>.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          Draft SOW for planning purposes. Review with legal, procurement, and Zscaler
+          Professional Services before customer signature.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

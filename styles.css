@@ -1,0 +1,489 @@
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --surface-elevated: #243044;
+  --border: #334155;
+  --text: #e8edf4;
+  --text-muted: #94a3b8;
+  --accent: #0066cc;
+  --accent-hover: #0052a3;
+  --accent-soft: rgba(0, 102, 204, 0.15);
+  --success: #22c55e;
+  --error: #f87171;
+  --radius: 10px;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.container {
+  width: min(1200px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, #152030 0%, var(--bg) 100%);
+  padding: 2rem 0 1.75rem;
+}
+
+.header-inner {
+  display: grid;
+  gap: 1rem;
+}
+
+.ps-hours-banner {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(126, 184, 255, 0.35);
+  background: rgba(0, 102, 204, 0.12);
+}
+
+.ps-hours-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7eb8ff;
+}
+
+.ps-hours-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+}
+
+.ps-hours-unit {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+
+.eyebrow {
+  margin: 0 0 0.15rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 650;
+}
+
+.header-lead {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.75rem 0 2.5rem;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(360px, 480px) 1fr;
+    align-items: start;
+  }
+}
+
+.subsection-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.responsibility-section {
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.responsibility-matrices {
+  display: grid;
+  gap: 1rem;
+}
+
+.product-matrix {
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+}
+
+.product-matrix-title {
+  margin: 0 0 0.6rem;
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.matrix-table th[scope="row"] {
+  font-weight: 600;
+  width: 36%;
+  color: var(--text);
+}
+
+.matrix-table thead th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.matrix-table tbody tr:last-child th,
+.matrix-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.matrix-table select {
+  width: 100%;
+  padding: 0.45rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+}
+
+.field {
+  margin-bottom: 1.15rem;
+}
+
+.field label,
+fieldset legend {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.hint {
+  margin: -0.25rem 0 0.65rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font: inherit;
+}
+
+select:focus,
+input:focus,
+.checkbox-card input:focus-visible + .checkbox-card-body {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.product-grid {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.checkbox-card {
+  display: block;
+  cursor: pointer;
+}
+
+.checkbox-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox-card-body {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.checkbox-card-body strong {
+  font-size: 0.92rem;
+}
+
+.checkbox-card-body span:last-child {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.checkbox-card input:checked + .checkbox-card-body {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.form-error {
+  margin: 0.75rem 0 0;
+  color: var(--error);
+  font-size: 0.88rem;
+}
+
+.output-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.output-toolbar h2 {
+  margin: 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.sow-output {
+  min-height: 420px;
+  max-height: 72vh;
+  overflow: auto;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  background: #0c1017;
+  border: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+.sow-placeholder {
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.sow-document h3 {
+  margin: 1.35rem 0 0.5rem;
+  font-size: 1rem;
+  color: #7eb8ff;
+}
+
+.sow-document h3:first-child {
+  margin-top: 0;
+}
+
+.sow-document p,
+.sow-document li {
+  margin: 0.4rem 0;
+  color: #d4dce8;
+}
+
+.sow-document ul,
+.sow-document ol {
+  margin: 0.35rem 0 0.65rem;
+  padding-left: 1.35rem;
+}
+
+.sow-meta {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.sow-meta strong {
+  color: var(--text);
+}
+
+.sow-legend {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sow-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.sow-table th,
+.sow-table td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.55rem;
+  text-align: left;
+}
+
+.sow-table thead th {
+  background: var(--surface-elevated);
+  color: #7eb8ff;
+}
+
+.sow-document h4 {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0 2rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .site-header,
+  .panel-form,
+  .output-toolbar,
+  .site-footer,
+  .toolbar-actions {
+    display: none !important;
+  }
+
+  .layout,
+  .panel-output,
+  .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sow-output {
+    max-height: none;
+    border: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  .sow-document p,
+  .sow-document li {
+    color: #000;
+  }
+}
